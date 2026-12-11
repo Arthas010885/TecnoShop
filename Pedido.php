@@ -11,6 +11,9 @@ class Pedido
     // Tipos de pedido permitidos
     const TIPOS = ["Despacho normal", "Despacho express", "Retiro en tienda"];
 
+    // Estados posibles de un pedido (gestión de pedidos)
+    const ESTADOS = ["Recibido", "Pagado", "Enviado", "Entregado", "Cancelado"];
+
     // ----- Propiedades -----
     private string $id;
     private string $descripcion;
@@ -166,6 +169,38 @@ class Pedido
             }
         }
         return null;
+    }
+
+    /**
+     * Guarda la lista completa de pedidos (reemplaza el contenido del archivo).
+     * LOCK_EX evita que dos escrituras al mismo tiempo dañen el archivo.
+     */
+    private static function guardarTodos(array $pedidos): void
+    {
+        $lista = array_map(fn($p) => $p->toArray(), $pedidos);
+        file_put_contents(self::ARCHIVO,
+            json_encode($lista, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    }
+
+    /**
+     * GESTIÓN DE PEDIDOS
+     * Cambia el estado de un pedido según su código.
+     * Retorna true si se actualizó, false si el pedido no existe o el estado no es válido.
+     */
+    public static function actualizarEstado(string $id, string $nuevoEstado): bool
+    {
+        if (!in_array($nuevoEstado, self::ESTADOS)) {
+            return false;
+        }
+        $pedidos = self::obtenerTodos();
+        foreach ($pedidos as $pedido) {
+            if (strcasecmp($pedido->getId(), trim($id)) === 0) {
+                $pedido->setEstado($nuevoEstado);
+                self::guardarTodos($pedidos);
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
