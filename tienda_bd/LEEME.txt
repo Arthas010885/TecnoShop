@@ -1,0 +1,23 @@
+TecnoShop - Semana PHP + MySQL (Programación Web II)
+=====================================================
+
+1) Copia la carpeta "tienda_bd" en F:\xampp\htdocs\Tienda\
+2) Inicia Apache y MySQL en el panel de XAMPP.
+3) Abre http://localhost/phpmyadmin -> pestaña SQL -> pega y ejecuta sql/tienda.sql
+   (crea la BD TIENDA, las 3 tablas y el usuario tienda_app).
+   Si prefieres usar root, cambia DB_USER = 'root' y DB_PASS = '' en includes/conexion.php.
+4) Abre http://localhost/Tienda/tienda_bd/
+5) Ingresa al menos 3 productos y 3 clientes con los formularios,
+   luego 10 compras (haz que 1 o 2 clientes tengan 3 o más compras).
+   Atajo opcional: ejecutar sql/datos_prueba.sql carga todo de una vez.
+
+Archivos
+--------
+includes/conexion.php   Actividad 1: conexión segura con PDO
+productos.php           Actividad 2: formulario + INSERT + SELECT de PRODUCTO
+clientes.php            Actividad 2: formulario + INSERT + SELECT de CLIENTE
+compras.php             Actividad 3: registra compras con clientes/productos existentes (transacción, descuenta stock) + SELECT de COMPRA
+disponibilidad.php      Actividad 3: consulta compleja de disponibilidad (LEFT JOIN, SUM, COUNT DISTINCT, CASE)
+reporte_clientes.php    Actividad 3: compras por cliente con HAVING COUNT(*) > 2
+css/estilos.css         Reglas CSS
+js/validaciones.js      Validaciones en JavaScript

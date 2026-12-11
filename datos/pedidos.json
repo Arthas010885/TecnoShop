@@ -1,0 +1,52 @@
+[
+    {
+        "id": "PED-376D0F",
+        "descripcion": "Regalo de cumpleaños",
+        "tipo": "Despacho express",
+        "producto": "Mouse Inalámbrico",
+        "unidades": 2,
+        "observaciones": "Envolver para regalo",
+        "fecha": "10-11-2026 15:47",
+        "estado": "Recibido"
+    },
+    {
+        "id": "PED-376D25",
+        "descripcion": "Equipo para oficina",
+        "tipo": "Retiro en tienda",
+        "producto": "Monitor 24 pulgadas",
+        "unidades": 1,
+        "observaciones": "",
+        "fecha": "10-11-2026 15:47",
+        "estado": "Recibido"
+    },
+    {
+        "id": "PED-FD6999",
+        "descripcion": "regalo de cumpleaños",
+        "tipo": "Despacho express",
+        "producto": "Teclado Mecánico",
+        "unidades": 2,
+        "observaciones": "envolver regalo",
+        "fecha": "10-11-2026 15:59",
+        "estado": "Recibido"
+    },
+    {
+        "id": "PED-AA35F2",
+        "descripcion": "Equipo para estudiar",
+        "tipo": "Despacho normal",
+        "producto": "Teclado Mecánico",
+        "unidades": 1,
+        "observaciones": "entregar en consejería",
+        "fecha": "10-11-2026 16:10",
+        "estado": "Recibido"
+    },
+    {
+        "id": "PED-42EDFE",
+        "descripcion": "Equipo para estudiar",
+        "tipo": "Despacho express",
+        "producto": "Mouse Inalámbrico",
+        "unidades": 1,
+        "observaciones": "",
+        "fecha": "10-11-2026 16:11",
+        "estado": "Recibido"
+    }
+]

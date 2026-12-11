@@ -1,0 +1,143 @@
+/* ===== TecnoShop - Estilos generales ===== */
+:root {
+    --primario: #1e3a8a;
+    --acento: #f59e0b;
+    --fondo: #f1f5f9;
+    --texto: #1f2937;
+    --borde: #d1d5db;
+    --error: #b91c1c;
+    --exito: #15803d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* ----- Cabecera y menú ----- */
+.cabecera {
+    background: var(--primario);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.logo { font-size: 1.6rem; }
+.logo span { color: var(--acento); }
+.menu { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; }
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    padding: .45rem .8rem;
+    border-radius: 6px;
+    transition: background .2s;
+}
+.menu a:hover, .menu a.activo { background: rgba(255,255,255,.18); }
+
+/* ----- Contenedor y tarjetas ----- */
+.contenedor { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.tarjeta {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.tarjeta h2 { color: var(--primario); margin-bottom: 1rem; }
+
+/* ----- Formularios ----- */
+.campo { display: flex; flex-direction: column; margin-bottom: 1rem; flex: 1; }
+.fila  { display: flex; gap: 1rem; flex-wrap: wrap; }
+label  { font-weight: 600; margin-bottom: .3rem; }
+input, textarea, select {
+    padding: .6rem .7rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font: inherit;
+}
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px rgba(30,58,138,.15);
+}
+input.invalido, textarea.invalido, select.invalido { border-color: var(--error); }
+.msg { color: var(--error); min-height: 1.1em; margin-top: .2rem; }
+
+.boton {
+    background: var(--acento);
+    color: #111;
+    border: none;
+    padding: .65rem 1.3rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .1s, background .2s;
+}
+.boton:hover { background: #d97706; }
+.boton:active { transform: scale(.97); }
+
+.total { font-size: 1.4rem; font-weight: 700; color: var(--primario); padding: .4rem 0; }
+
+.buscador { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+.buscador input[type="search"] { flex: 1; min-width: 220px; }
+.buscador .corto { width: 80px; }
+.check { display: flex; align-items: center; gap: .3rem; font-weight: 400; margin: 0; }
+
+/* ----- Alertas ----- */
+.alerta { padding: .7rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.alerta.exito { background: #dcfce7; color: var(--exito); }
+.alerta.error { background: #fee2e2; color: var(--error); }
+
+/* ----- Tablas ----- */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .6rem .7rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+th { background: var(--primario); color: #fff; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #eef2ff; }
+td.num { text-align: right; }
+td.vacio { text-align: center; color: #6b7280; font-style: italic; }
+
+.sql {
+    background: #0f172a;
+    color: #a5f3fc;
+    font-family: Consolas, monospace;
+    font-size: .85rem;
+    padding: .6rem .8rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+/* ----- Estados de stock ----- */
+.estado { padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.estado.ok      { background: #dcfce7; color: var(--exito); }
+.estado.bajo    { background: #fef3c7; color: #92400e; }
+.estado.agotado { background: #fee2e2; color: var(--error); }
+
+/* ----- Indicadores del inicio ----- */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.indicador {
+    background: var(--fondo);
+    border-left: 5px solid var(--acento);
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--texto);
+}
+.indicador span { display: block; font-size: 1.8rem; font-weight: 700; color: var(--primario); }
+
+.pie { text-align: center; padding: 1.5rem; color: #6b7280; font-size: .9rem; }
+
+/* ----- Responsive ----- */
+@media (max-width: 700px) {
+    .cabecera { flex-direction: column; text-align: center; }
+    table { display: block; overflow-x: auto; }
+}
